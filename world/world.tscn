@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bjgb8rqfi5h2l"]
+
+[ext_resource type="PackedScene" uid="uid://bhjh60gsc7ptv" path="res://player/player.tscn" id="1_6xmxd"]
+[ext_resource type="PackedScene" uid="uid://d00t3y4nq74gx" path="res://tileset/pipes.tscn" id="2_tcf2h"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4717r"]
+scenes/4/scene = ExtResource("2_tcf2h")
+
+[sub_resource type="TileSet" id="TileSet_wvhbo"]
+sources/0 = SubResource("TileSetScenesCollectionSource_4717r")
+
+[node name="world" type="Node2D" unique_id=1251325650]
+
+[node name="Player" parent="." unique_id=1927028644 instance=ExtResource("1_6xmxd")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=48050913]
+tile_set = SubResource("TileSet_wvhbo")

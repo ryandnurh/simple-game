@@ -1,20 +1,34 @@
 [gd_scene format=3 uid="uid://d00t3y4nq74gx"]
 
-[ext_resource type="Texture2D" uid="uid://cppv65ypa273e" path="res://assets/pipes.png" id="1_3utec"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
-size = Vector2(32, 11.5)
+[ext_resource type="PackedScene" uid="uid://boahjrfpa2ah7" path="res://tileset/horizontal_both.tscn" id="1_rya82"]
+[ext_resource type="PackedScene" uid="uid://bn1xlcigbr5v2" path="res://tileset/vertical_both.tscn" id="2_1exq6"]
+[ext_resource type="PackedScene" uid="uid://da2j0s31asr7l" path="res://tileset/curve_left_bottom.tscn" id="3_8pu18"]
+[ext_resource type="PackedScene" uid="uid://dgxm8oosi7kd5" path="res://tileset/curve_left_top.tscn" id="4_6l5hb"]
+[ext_resource type="PackedScene" uid="uid://b21lkrsgm354h" path="res://tileset/curve_top_right.tscn" id="5_o3dfx"]
+[ext_resource type="PackedScene" uid="uid://bv1sv6cff64if" path="res://tileset/curve_bottom_right.tscn" id="6_4j3ql"]
 
 [node name="Pipes" type="Node2D" unique_id=579784652]
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=496547648]
-texture = ExtResource("1_3utec")
-region_enabled = true
-region_rect = Rect2(448, 62, 32, 32)
+[node name="horizontal_both" parent="." unique_id=250960985 instance=ExtResource("1_rya82")]
+position = Vector2(112, -36)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1472782882]
+[node name="horizontal_both2" parent="." unique_id=599749296 instance=ExtResource("1_rya82")]
+position = Vector2(112, 24)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1802879332]
-position = Vector2(0, 2.25)
-shape = SubResource("RectangleShape2D_wvhbo")
+[node name="vertical_both" parent="." unique_id=1692473644 instance=ExtResource("2_1exq6")]
+position = Vector2(144, -6)
+
+[node name="vertical_both2" parent="." unique_id=1964259289 instance=ExtResource("2_1exq6")]
+position = Vector2(80, -6)
+
+[node name="curve_left_bottom" parent="." unique_id=319937818 instance=ExtResource("3_8pu18")]
+position = Vector2(144, -36)
+
+[node name="curve_left_top" parent="." unique_id=1512949380 instance=ExtResource("4_6l5hb")]
+position = Vector2(144, 24)
+
+[node name="curve_top_right" parent="." unique_id=452064934 instance=ExtResource("5_o3dfx")]
+position = Vector2(80, 24)
+
+[node name="curve_bottom_right" parent="." unique_id=64832465 instance=ExtResource("6_4j3ql")]
+position = Vector2(80, -36)

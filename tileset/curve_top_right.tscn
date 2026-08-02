@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b21lkrsgm354h"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3utec"]
+load_path = "res://.godot/imported/pipes.png-f5f0a7166e139fb58f7221e2e35d6ed1.ctex"
+
+[node name="Node2D" type="Node2D" unique_id=861449838]
+
+[node name="curve_top_right" type="Sprite2D" parent="." unique_id=452064934]
+texture = SubResource("CompressedTexture2D_3utec")
+region_enabled = true
+region_rect = Rect2(384, 288, 32, 32)
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="curve_top_right" unique_id=1450328293]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="curve_top_right/StaticBody2D" unique_id=1955774703]
+rotation = 3.1415927
+polygon = PackedVector2Array(-16, -6, -5, -6, 4, -1, 6.000001, 8.999999, 6.0000014, 15.999999, -6, 16, -6, 5, -16, 5)

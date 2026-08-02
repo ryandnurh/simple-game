@@ -1,9 +1,12 @@
 extends CharacterBody2D
 
 const gravity = 60
-const jump_impulse = 1000
 
-var max_speed = 400 
+const jump_impulse = 1200
+const max_speed = 400 
+const max_fall_speed =  800
+const max_glide_speed = max_fall_speed / 3
+
 var acceleration = 60
 var friction = 80
 
@@ -34,7 +37,10 @@ func adjust_velocity():
 
 	if not is_on_floor():
 		velocity.y += gravity
-		velocity.y = min(max_speed, velocity.y)
+		if state == GLIDE:
+			velocity.y = min(max_glide_speed, velocity.y)
+		else:
+			velocity.y = min(max_fall_speed, velocity.y)
 
 func animate_player():
 	match state:
@@ -54,7 +60,12 @@ func animate_player():
 	elif velocity.x > 0:
 		$AnimatedSprite2D.flip_h = false
 	
-	if is_zero_approx(velocity.x):
+	if is_zero_approx(velocity.x) and is_zero_approx(velocity.y) and is_on_floor():
 		state = IDLE
+	elif not is_on_floor():
+		if velocity.y > 0 and Input.is_action_pressed("jump"):
+			state = GLIDE
+		else:
+			state = JUMP
 	else:
 		state = RUN

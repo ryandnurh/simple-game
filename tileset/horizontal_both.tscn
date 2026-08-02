@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://boahjrfpa2ah7"]
+
+[ext_resource type="Texture2D" uid="uid://cppv65ypa273e" path="res://assets/pipes.png" id="1_4yhu1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+size = Vector2(32, 11)
+
+[node name="Node2D" type="Node2D" unique_id=599749296]
+
+[node name="horizontal_both" type="Sprite2D" parent="." unique_id=250960985]
+position = Vector2(0, -1)
+texture = ExtResource("1_4yhu1")
+region_enabled = true
+region_rect = Rect2(448, 260, 32, 24)
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="horizontal_both" unique_id=2113396136]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="horizontal_both/StaticBody2D" unique_id=17349622]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_wvhbo")

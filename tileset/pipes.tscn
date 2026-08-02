@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cppv65ypa273e" path="res://assets/pipes.png" id="1_3utec"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
-size = Vector2(32, 13)
+size = Vector2(32, 11.5)
 
 [node name="Pipes" type="Node2D" unique_id=579784652]
 metadata/_edit_group_ = true
@@ -11,9 +11,10 @@ metadata/_edit_group_ = true
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=496547648]
 texture = ExtResource("1_3utec")
 region_enabled = true
-region_rect = Rect2(448, 64, 32, 32)
+region_rect = Rect2(448, 62, 32, 32)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1472782882]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1802879332]
+position = Vector2(0, 2.25)
 shape = SubResource("RectangleShape2D_wvhbo")
